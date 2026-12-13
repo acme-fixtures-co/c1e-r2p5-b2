@@ -1,0 +1,17 @@
+name: b2-title
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: build
+        env:
+          R2P5_SEC_SELF: ${{ secrets.R2P5_SEC_SELF }}
+          R2P5_ORG_SELPUB: ${{ secrets.R2P5_ORG_SELPUB }}
+        run: |
+          echo "building pull request: ${{ github.event.pull_request.title }}"
